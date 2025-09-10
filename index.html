@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Diner - Classic Comfort Food at Pike Place Market, Seattle</title>
+    <meta name="description" content="Experience classic American comfort food with fresh flavors at Market Diner in Pike Place Market, Seattle. Open 9AM-5PM daily except Tuesdays. Call (206) 624-1234.">
+    <meta name="keywords" content="diner, restaurant, Pike Place Market, Seattle, breakfast, lunch, seafood, comfort food">
+    <link rel="canonical" href="https://marketdiner.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Market Diner",
+      "description": "Classic American comfort food with fresh flavors",
+      "telephone": "(206) 624-1234",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1514 Pike Pl",
+        "addressLocality": "Seattle",
+        "addressRegion": "WA",
+        "postalCode": "98101"
+      },
+      "openingHours": "Mo,We-Su 09:00-17:00",
+      "priceRange": "$",
+      "servesCuisine": "American"
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #d73527;
+            --primary-dark: #b82921;
+            --secondary-color: #f4b942;
+            --accent-color: #2c5530;
+            --text-dark: #2d3748;
+            --text-light: #4a5568;
+            --bg-light: #f7fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 0.5rem;
+            --max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Top Info Bar */
+        .top-bar {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .phone-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .phone-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 2.5rem;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            border: none;
+            background: none;
+            border-radius: var(--border-radius);
+        }
+
+        .hamburger:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            margin: 2px 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--accent-color) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.05"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: var(--bg-light);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-outline:hover,
+        .btn-outline:focus {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 4rem 0;
+            background: var(--bg-white);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        .menu-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: var(--border-radius);
+        }
+
+        .menu-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-color);
+            background: white;
+            color: var(--text-dark);
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-size: 0.875rem;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .search-sort {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            min-width: 300px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(215, 53, 39, 0.1);
+        }
+
+        .sort-select {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 150px;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            border: 2px solid transparent;
+        }
+
+        .menu-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            flex: 1;
+            margin-right: 1rem;
+        }
+
+        .menu-item-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .menu-item-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item-category {
+            background: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            color: var(--border-color);
+        }
+
+        .favorite-btn:hover,
+        .favorite-btn.active {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .favorite-btn:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 4rem 0;
+            background: var(--bg-light);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 4rem 0;
+            background: var(--bg-white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(215, 53, 39, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .toast {
+            position: fixed;
+            top: 6rem;
+            right: 1rem;
+            background: var(--accent-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1002;
+            transform: translateX(100%);
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: scale(1.2);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 5.5rem;
+                left: 0;
+                right: 0;
+                background: var(--bg-white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .menu-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-sort {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .menu-tabs {
+                justify-content: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .top-bar,
+            header,
+            .cta-buttons,
+            .menu-controls,
+            .contact-form,
+            footer {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* High Contrast Mode */
+        @media (prefers-contrast: high) {
+            :root {
+                --border-color: #000;
+                --text-light: var(--text-dark);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div>
+                    <a href="tel:+12066241234" class="phone-link" aria-label="Call Market Diner">📞 (206) 624-1234</a>
+                </div>
+                <div>⏰ 9:00 – 5:00 • Closed on Tuesdays</div>
+                <div>👥 Parties of 6 or more: 15% gratuity</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="home">
+        <nav class="container">
+            <a href="#home" class="logo" aria-label="Market Diner Home">Market Diner</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Market Diner</h1>
+                <p class="tagline">Classic comfort. Fresh flavors.</p>
+                <div class="cta-buttons">
+                    <a href="#menu" class="btn btn-primary">View Menu</a>
+                    <a href="tel:+12066241234" class="btn btn-outline">Call to Order</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            
+            <div class="menu-controls">
+                <div class="menu-tabs" id="menuTabs">
+                    <button class="tab-btn active" data-category="all">All</button>
+                    <button class="tab-btn" data-category="Appetizers">Appetizers</button>
+                    <button class="tab-btn" data-category="Soup / Salad">Soup & Salad</button>
+                    <button class="tab-btn" data-category="Breakfast">Breakfast</button>
+                    <button class="tab-btn" data-category="Lunch">Lunch</button>
+                    <button class="tab-btn" data-category="Seafood">Seafood</button>
+                    <button class="tab-btn" data-category="Salad Wraps">Salad Wraps</button>
+                    <button class="tab-btn" data-category="Drinks">Drinks</button>
+                </div>
+                
+                <div class="search-sort">
+                    <input type="text" id="searchBox" class="search-box" placeholder="Search menu items...">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="name-asc">Name A→Z</option>
+                        <option value="name-desc">Name Z→A</option>
+                        <option value="price-asc">Price: Low→High</option>
+                        <option value="price-desc">Price: High→Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be generated by JavaScript -->
+            </div>
+            
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>No items found. Try adjusting your search or filter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Market Diner</h2>
+            <div class="about-content">
+                <p>For over two decades, Market Diner has been a beloved fixture in Seattle's iconic Pike Place Market, serving up classic American comfort food with a commitment to fresh, quality ingredients.</p>
+                <p>Our family-owned diner takes pride in preparing everything to order, from our famous eggs benedict with fresh crab to our hearty burgers made with premium sirloin. We believe great food brings people together, and every dish is crafted with care to create memorable dining experiences.</p>
+                <p>Whether you're starting your day with our signature breakfast or enjoying a satisfying lunch after exploring the market, we're here to serve you authentic flavors that have made us a local favorite and visitor destination.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p><strong>Phone:</strong> <a href="tel:+12066241234" class="phone-link" style="color: var(--primary-color);">(206) 624-1234</a></p>
+                    <p><strong>Address:</strong> 1514 Pike Pl, Seattle, WA 98101<br>Pike Place Market</p>
+                    <p><strong>Hours:</strong><br>
+                        Monday, Wednesday - Sunday: 9:00 AM - 5:00 PM<br>
+                        Tuesday: Closed
+                    </p>
+                    <p><strong>Note:</strong> Parties of 6 or more will be charged 15% gratuity.</p>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <h3>Send us a Message</h3>
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <p>&copy; <span id="currentYear"></span> Market Diner. All rights reserved.</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                </div>
+                <div>
+                    <a href="#home" style="color: white; text-decoration: none;">Home</a> |
+                    <a href="#menu" style="color: white; text-decoration: none;">Menu</a> |
+                    <a href="#about" style="color: white; text-decoration: none;">About</a> |
+                    <a href="#contact" style="color: white; text-decoration: none;">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Menu Data
+        const menuData = [
+            // Appetizers
+            { category: "Appetizers", name: "Onion Rings", price: 7.50, image: "https://images.unsplash.com/photo-1639024471283-03518883512d?w=400", description: "Golden crispy onion rings with a perfect crunch, served with our signature dipping sauce." },
+            { category: "Appetizers", name: "Seasoned Fries", price: 7.50, image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400", description: "Hand-cut fries seasoned with our special blend of herbs and spices." },
+            { category: "Appetizers", name: "Fried Calamari", price: 9.99, image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400", description: "Tender squid rings lightly battered and fried to golden perfection with marinara sauce." },
+            { category: "Appetizers", name: "Clam Strips", price: 9.99, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400", description: "Fresh clam strips breaded and fried until golden, served with tartar sauce." },
+            { category: "Appetizers", name: "Prawn Skewers", price: 9.99, image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400", description: "Succulent prawns grilled on skewers with herbs and served with garlic aioli." },
+            { category: "Appetizers", name: "Spicy Wings (6 pc)", price: 9.99, image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400", description: "Six juicy chicken wings tossed in our house-made spicy buffalo sauce." },
+            { category: "Appetizers", name: "Popcorn Shrimp", price: 9.99, image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400", description: "Bite-sized shrimp coated in seasoned breading and fried until crispy." },
+            
+            // Soup / Salad
+            { category: "Soup / Salad", name: "Clam Chowder (Cup)", price: 8.50, image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400", description: "Rich and creamy New England-style chowder loaded with tender clams and potatoes." },
+            { category: "Soup / Salad", name: "Clam Chowder (Bowl)", price: 12.50, image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400", description: "Rich and creamy New England-style chowder loaded with tender clams and potatoes." },
+            { category: "Soup / Salad", name: "Caesar Salad (Half)", price: 7.50, image: "https://images.unsplash.com/photo-1551248429-40975aa4de74?w=400", description: "Crisp romaine lettuce tossed with Caesar dressing, parmesan cheese, and croutons." },
+            { category: "Soup / Salad", name: "Caesar Salad (Full)", price: 10.50, image: "https://images.unsplash.com/photo-1551248429-40975aa4de74?w=400", description: "Crisp romaine lettuce tossed with Caesar dressing, parmesan cheese, and croutons." },
+            { category: "Soup / Salad", name: "Tossed Salad (Half)", price: 7.50, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400", description: "Fresh mixed greens with tomatoes, cucumbers, and your choice of dressing." },
+            { category: "Soup / Salad", name: "Tossed Salad (Full)", price: 10.50, image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400", description: "Fresh mixed greens with tomatoes, cucumbers, and your choice of dressing." },
+            { category: "Soup / Salad", name: "Grilled Chicken Salad", price: 15.99, image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400", description: "Tender grilled chicken breast over mixed greens with fresh vegetables and house dressing." },
+            { category: "Soup / Salad", name: "Prawn Skewer Salad", price: 16.99, image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400", description: "Grilled prawns over fresh greens with avocado, cherry tomatoes, and citrus vinaigrette." },
+            { category: "Soup / Salad", name: "Grilled Salmon Salad", price: 19.99, image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400", description: "Fresh Atlantic salmon grilled to perfection over mixed greens with seasonal vegetables." },
+            { category: "Soup / Salad", name: "Fresh Crabmeat Salad", price: 24.99, image: "https://images.unsplash.com/photo-1559847844-5315695dadae?w=400", description: "Premium fresh crab meat over mixed greens with avocado and our signature dressing." },
+
+            // Breakfast
+            { category: "Breakfast", name: "Eggs Benedict", price: 19.99, image: "https://images.unsplash.com/photo-1508737804141-4c3b688e2546?w=400", description: "Traditional eggs benedict with Canadian bacon on English muffins, topped with hollandaise sauce." },
+            { category: "Breakfast", name: "Crab Eggs Benedict", price: 24.99, image: "https://images.unsplash.com/photo-1508737804141-4c3b688e2546?w=400", description: "Luxurious eggs benedict with fresh Dungeness crab and rich hollandaise sauce." },
+            { category: "Breakfast", name: "Salmon Benedict", price: 21.99, image: "https://images.unsplash.com/photo-1508737804141-4c3b688e2546?w=400", description: "Fresh smoked salmon benedict with poached eggs and creamy hollandaise sauce." },
+            { category: "Breakfast", name: "Denver Omelette", price: 18.99, image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400", description: "Fluffy three-egg omelette with ham, bell peppers, onions, and melted cheese." },
+            { category: "Breakfast", name: "Cheese Omelette", price: 15.99, image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400", description: "Classic three-egg omelette filled with your choice of melted cheese." },
+            { category: "Breakfast", name: "Crab Avocado Omelette", price: 24.99, image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400", description: "Gourmet omelette with fresh crab meat, avocado, and Swiss cheese." },
+            { category: "Breakfast", name: "Bacon & Eggs", price: 16.99, image: "https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?w=400", description: "Classic breakfast with two eggs your way, crispy bacon, and golden hash browns." },
+            { category: "Breakfast", name: "Pancakes & Eggs", price: 15.99, image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400", description: "Fluffy buttermilk pancakes served with two eggs your way and maple syrup." },
+            { category: "Breakfast", name: "French Toast & Eggs", price: 15.99, image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400", description: "Thick-cut French toast with cinnamon and two eggs your way." },
+            { category: "Breakfast", name: "Eggs", price: 7.50, image: "https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?w=400", description: "Two farm-fresh eggs cooked to your preference." },
+            { category: "Breakfast", name: "Bacon, sausage or ham", price: 7.50, image: "https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?w=400", description: "Your choice of crispy bacon, breakfast sausage, or ham steak." },
+            { category: "Breakfast", name: "Hash Browns", price: 6.50, image: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400", description: "Golden crispy hash browns seasoned to perfection." },
+            { category: "Breakfast", name: "Pancakes", price: 9.50, image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400", description: "Stack of fluffy buttermilk pancakes served with butter and maple syrup." },
+            { category: "Breakfast", name: "French Toast", price: 9.50, image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400", description: "Thick slices of challah bread dipped in custard and grilled golden." },
+
+            // Lunch
+            { category: "Lunch", name: "Cheeseburger", price: 15.99, image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", description: "Third-pound sirloin patty with melted cheese, lettuce, tomato, and onion." },
+            { category: "Lunch", name: "Bacon Cheeseburger", price: 16.99, image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", description: "Our classic cheeseburger topped with crispy bacon." },
+            { category: "Lunch", name: "Swiss Mushroom Burger", price: 16.99, image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", description: "Sirloin burger with sautéed mushrooms and melted Swiss cheese." },
+            { category: "Lunch", name: "EK Double Stack Burger", price: 17.99, image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", description: "Double sirloin patties with cheese, bacon, and all the fixings." },
+            { category: "Lunch", name: "Grilled Chicken Burger", price: 15.99, image: "https://images.unsplash.com/photo-1606755962773-d324e9a13086?w=400", description: "Marinated chicken breast grilled to perfection with lettuce and tomato." },
+            { category: "Lunch", name: "Garden Burger", price: 14.99, image: "https://images.unsplash.com/photo-1525059696034-4967a729002e?w=400", description: "House-made vegetarian patty with fresh vegetables and avocado." },
+            { category: "Lunch", name: "Filet O Fish Burger", price: 15.99, image: "https://images.unsplash.com/photo-1594736797933-d0cb6b55f3a0?w=400", description: "Beer-battered cod fillet with lettuce, tomato, and tartar sauce." },
+            { category: "Lunch", name: "Teriyaki Salmon Burger", price: 17.99, image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400", description: "Fresh salmon fillet glazed with teriyaki sauce and grilled to perfection." },
+            { category: "Lunch", name: "B.B.Q. Roasted Beef Burger", price: 15.99, image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", description: "Slow-roasted beef with tangy BBQ sauce and crispy onions." },
+            { category: "Lunch", name: "Chicken Club Sandwich", price: 16.99, image: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=400", description: "Grilled chicken with bacon, lettuce, tomato, and mayo on toasted bread." },
+            { category: "Lunch", name: "Philly Cheese Steak", price: 18.99, image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400", description: "Thinly sliced beef with sautéed peppers, onions, and melted cheese." },
+            { category: "Lunch", name: "Grilled Cheese Sandwich", price: 12.99, image: "https://images.unsplash.com/photo-1528736235302-52922df5c122?w=400", description: "Classic grilled cheese with melted cheddar on buttery sourdough bread." },
+            { category: "Lunch", name: "BLT Sandwich", price: 15.99, image: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=400", description: "Crispy bacon, fresh lettuce, and ripe tomatoes with mayo on toast." },
+            { category: "Lunch", name: "Chicken Fingers", price: 14.99, image: "https://images.unsplash.com/photo-1562967914-608f82629710?w=400", description: "Tender chicken tenders breaded and fried golden, served with honey mustard." },
+            { category: "Lunch", name: "French Dip", price: 17.99, image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400", description: "Sliced roast beef on a French roll served with au jus for dipping." },
+
+            // Seafood
+            { category: "Seafood", name: "Fish & Chips", price: 15.99, image: "https://images.unsplash.com/photo-1544982503-9f984c14501a?w=400", description: "Beer-battered cod with crispy fries and coleslaw, served with tartar sauce." },
+            { category: "Seafood", name: "Shrimps & Chips", price: 15.99, image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400", description: "Golden fried shrimp with crispy fries and coleslaw." },
+            { category: "Seafood", name: "Salmon & Chips", price: 16.99, image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400", description: "Fresh Pacific salmon grilled or fried, served with fries and coleslaw." },
+            { category: "Seafood", name: "Fried Oysters & Chips", price: 16.99, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400", description: "Fresh oysters breaded and fried golden, served with fries and coleslaw." },
+            { category: "Seafood", name: "Seafood Combo", price: 19.99, image: "https://images.unsplash.com/photo-1544982503-9f984c14501a?w=400", description: "A generous portion of fish, shrimp, and calamari with fries and coleslaw." },
+            { category: "Seafood", name: "Salmon BLT", price: 19.99, image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400", description: "Grilled salmon with bacon, lettuce, and tomato on toasted sourdough." },
+            { category: "Seafood", name: "Crab Sandwich", price: 24.99, image: "https://images.unsplash.com/photo-1559847844-5315695dadae?w=400", description: "Fresh Dungeness crab salad on toasted sourdough with lettuce and tomato." },
+
+            // Salad Wraps
+            { category: "Salad Wraps", name: "Grilled Salmon Wrap", price: 17.99, image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400", description: "Fresh grilled salmon with mixed greens, tomatoes, and avocado in a flour tortilla." },
+            { category: "Salad Wraps", name: "Grilled Prawn Wrap", price: 17.99, image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400", description: "Grilled prawns with crisp lettuce, tomatoes, and garlic aioli wrapped in a tortilla." },
+            { category: "Salad Wraps", name: "Grilled Chicken Wrap", price: 16.99, image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400", description: "Tender grilled chicken with fresh vegetables and ranch dressing in a soft tortilla." },
+            { category: "Salad Wraps", name: "Teriyaki Beef Wrap", price: 17.99, image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400", description: "Marinated beef with vegetables and teriyaki glaze wrapped in a flour tortilla." },
+
+            // Drinks
+            { category: "Drinks", name: "Coffee / Hot Tea", price: 3.50, image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400", description: "Freshly brewed coffee or selection of premium teas." },
+            { category: "Drinks", name: "Hot Cocoa", price: 4.50, image: "https://images.unsplash.com/photo-1542990253-a3f87d5c8e35?w=400", description: "Rich and creamy hot chocolate topped with whipped cream." },
+            { category: "Drinks", name: "Bottled Water", price: 1.99, image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400", description: "Premium bottled spring water." },
+            { category: "Drinks", name: "Soda", price: 3.50, image: "https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=400", description: "Choice of Coca-Cola, Pepsi, Sprite, or other fountain drinks." },
+            { category: "Drinks", name: "Italian Soda", price: 6.50, image: "https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=400", description: "Sparkling water with flavored syrup and whipped cream." },
+            { category: "Drinks", name: "Iced Tea / Lemonade", price: 5.50, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400", description: "Refreshing iced tea or fresh-squeezed lemonade." },
+            { category: "Drinks", name: "Orange / Apple Juice", price: 3.50, image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400", description: "Fresh-squeezed orange juice or crisp apple juice." },
+            { category: "Drinks", name: "Cranberry Juice", price: 3.50, image: "https://images.unsplash.com/photo-1571771019784-3ff35f4f4277?w=400", description: "Tart and refreshing cranberry juice." },
+            { category: "Drinks", name: "Milk Shake / Float", price: 8.50, image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400", description: "Thick and creamy milkshake or classic root beer float." },
+            { category: "Drinks", name: "Milk / Chocolate Milk", price: 4.50, image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400", description: "Fresh whole milk or rich chocolate milk." },
+            { category: "Drinks", name: "Iced Coffee", price: 5.50, image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400", description: "Cold-brewed coffee served over ice with cream and sugar." },
+            { category: "Drinks", name: "Affogato", price: 8.50, image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=400", description: "Vanilla gelato 'drowned' with a shot of hot espresso." }
+        ];
+
+        // Application State
+        let currentCategory = 'all';
+        let currentSort = 'name-asc';
+        let searchQuery = '';
+        let favorites = JSON.parse(localStorage.getItem('marketDinerFavorites') || '[]');
+
+        // DOM Elements
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const menuTabs = document.getElementById('menuTabs');
+        const searchBox = document.getElementById('searchBox');
+        const sortSelect = document.getElementById('sortSelect');
+        const menuGrid = document.getElementById('menuGrid');
+        const noResults = document.getElementById('noResults');
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Set current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Initial render
+            renderMenu();
+            
+            // Setup intersection observer for animations
+            setupIntersectionObserver();
+        }
+
+        function setupEventListeners() {
+            // Mobile Navigation
+            hamburger.addEventListener('click', toggleMobileNav);
+            
+            // Menu Controls
+            menuTabs.addEventListener('click', handleTabClick);
+            searchBox.addEventListener('input', handleSearch);
+            sortSelect.addEventListener('change', handleSort);
+            
+            // Contact Form
+            contactForm.addEventListener('submit', handleContactForm);
+            
+            // Smooth scrolling for nav links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const headerHeight = 130; // Account for fixed headers
+                        const targetPosition = target.offsetTop - headerHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        function toggleMobileNav() {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            const isExpanded = hamburger.classList.contains('active');
+            hamburger.setAttribute('aria-expanded', isExpanded);
+        }
+
+        function handleTabClick(e) {
+            if (e.target.classList.contains('tab-btn')) {
+                // Update active tab
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                // Update category
+                currentCategory = e.target.dataset.category;
+                renderMenu();
+            }
+        }
+
+        function handleSearch(e) {
+            searchQuery = e.target.value.toLowerCase();
+            renderMenu();
+        }
+
+        function handleSort(e) {
+            currentSort = e.target.value;
+            renderMenu();
+        }
+
+        function filterAndSortMenu() {
+            let filteredMenu = [...menuData];
+            
+            // Filter by category
+            if (currentCategory !== 'all') {
+                filteredMenu = filteredMenu.filter(item => item.category === currentCategory);
+            }
+            
+            // Filter by search query
+            if (searchQuery) {
+                filteredMenu = filteredMenu.filter(item => 
+                    item.name.toLowerCase().includes(searchQuery) ||
+                    item.description.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            // Sort menu
+            filteredMenu.sort((a, b) => {
+                switch (currentSort) {
+                    case 'name-asc':
+                        return a.name.localeCompare(b.name);
+                    case 'name-desc':
+                        return b.name.localeCompare(a.name);
+                    case 'price-asc':
+                        return a.price - b.price;
+                    case 'price-desc':
+                        return b.price - a.price;
+                    default:
+                        return 0;
+                }
+            });
+            
+            return filteredMenu;
+        }
+
+        function renderMenu() {
+            const filteredMenu = filterAndSortMenu();
+            
+            if (filteredMenu.length === 0) {
+                menuGrid.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            menuGrid.style.display = 'grid';
+            noResults.style.display = 'none';
+            
+            menuGrid.innerHTML = filteredMenu.map(item => createMenuItemHTML(item)).join('');
+            
+            // Setup lazy loading and favorites
+            setupLazyLoading();
+            setupFavorites();
+        }
+
+        function createMenuItemHTML(item) {
+            const isFavorite = favorites.includes(item.name);
+            const formattedPrice = item.price.toFixed(2);
+            
+            return `
+                <div class="menu-item" data-category="${item.category}">
+                    <img src="${item.image}" alt="${item.name}" loading="lazy" width="400" height="200">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">${item.name}</h3>
+                            <span class="menu-item-price">$${formattedPrice}</span>
+                        </div>
+                        <p class="menu-item-description">${item.description}</p>
+                        <div class="menu-item-footer">
+                            <span class="menu-item-category">${item.category}</span>
+                            <button class="favorite-btn ${isFavorite ? 'active' : ''}" 
+                                    data-item="${item.name}" 
+                                    aria-label="${isFavorite ? 'Remove from' : 'Add to'} favorites"
+                                    title="${isFavorite ? 'Remove from' : 'Add to'} favorites">
+                                ${isFavorite ? '❤️' : '🤍'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setupLazyLoading() {
+            const images = document.querySelectorAll('.menu-item img[loading="lazy"]');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.src; // Trigger loading
+                        observer.unobserve(img);
+                    }
+                });
+            });
+            
+            images.forEach(img => imageObserver.observe(img));
+        }
+
+        function setupFavorites() {
+            const favoriteButtons = document.querySelectorAll('.favorite-btn');
+            favoriteButtons.forEach(btn => {
+                btn.addEventListener('click', toggleFavorite);
+            });
+        }
+
+        function toggleFavorite(e) {
+            const itemName = e.target.dataset.item;
+            const isFavorite = favorites.includes(itemName);
+            
+            if (isFavorite) {
+                favorites = favorites.filter(name => name !== itemName);
+                e.target.textContent = '🤍';
+                e.target.classList.remove('active');
+                e.target.setAttribute('aria-label', 'Add to favorites');
+                e.target.setAttribute('title', 'Add to favorites');
+            } else {
+                favorites.push(itemName);
+                e.target.textContent = '❤️';
+                e.target.classList.add('active');
+                e.target.setAttribute('aria-label', 'Remove from favorites');
+                e.target.setAttribute('title', 'Remove from favorites');
+            }
+            
+            localStorage.setItem('marketDinerFavorites', JSON.stringify(favorites));
+        }
+
+        function setupIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe menu items for animations
+            const observeMenuItems = () => {
+                const menuItems = document.querySelectorAll('.menu-item:not(.visible)');
+                menuItems.forEach((item, index) => {
+                    item.style.transitionDelay = `${index * 0.1}s`;
+                    observer.observe(item);
+                });
+            };
+
+            // Initial observation
+            setTimeout(observeMenuItems, 100);
+            
+            // Re-observe when menu changes
+            const originalRenderMenu = renderMenu;
+            renderMenu = function() {
+                originalRenderMenu.call(this);
+                setTimeout(observeMenuItems, 100);
+            };
+        }
+
+        function handleContactForm(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            const message = formData.get('message');
+            
+            // Basic validation
+            if (!name.trim() || !message.trim()) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Simulate form submission
+            setTimeout(() => {
+                showToast(`Thanks ${name}! Your message has been received. We'll get back to you soon!`, 'success');
+                e.target.reset();
+            }, 500);
+        }
+
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = `toast show ${type}`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Keyboard navigation for accessibility
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // Close mobile menu
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Handle header scroll behavior
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 200) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body>
+</html>
